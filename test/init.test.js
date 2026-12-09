@@ -197,8 +197,9 @@ test('the application id follows the manifest rule', () => {
 // Found 2026-11-13: 0.6.0 documents record files and tools (SDK 0.5.0), but the
 // scaffold still pinned ^0.3.0, which for a 0.x version never reaches 0.4 or
 // later. The guide's features must exist in the SDK range a new project gets.
-// The SDK version whose features the guide documents (0.6.0: openUrl, ADR 0102).
-const SDK_DOCUMENTED = '0.6.0';
+// The SDK version whose features the guide documents (0.7.0: ai.generate with
+// levels and the budget ceiling, ADR 0124).
+const SDK_DOCUMENTED = '0.7.0';
 test('a scaffolded project gets the SDK the guide documents', async () => {
   const root = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'zenextia-init-'));
   const result = await initIn(root, ['--backend', 'supabase', '--supabase-url', 'https://abcd.supabase.co', '--method', 'specs']);
