@@ -141,7 +141,7 @@ The application can publish tools: actions the Zenextia assistant (or a member�
 ]
 ```
 
-- 20 tools at most. `name`: lowercase letters, digits and underscores (48 at most). `description`: what the tool does and when to use it; the assistant and the administrator read it.
+- 20 tools at most. `name`: lowercase letters, digits and underscores (48 at most). `title` (optional, 80 characters at most): what the member reads on the approval card, in their language; give one to every write tool. `description`: what the tool does and when to use it; the assistant and the administrator read it.
 - `mode`: `read` answers at once; `write` shows the member a card with the exact values and runs only once they approve it.
 - A `records` target: `list`, `get`, `create`, `replace`, `update` or `delete` on a type declared in `entities` (section 4). Permission `data.read` (`list`, `get`) or `data.write`, no `input`: the type’s fields are the parameters. `update` changes only the fields the assistant gives and keeps the others: use it to change a value. `replace` sends the whole record: keep it for a record that is rewritten in full. `delete` removes one record. A `file` field receives a document the member designates; Zenextia keeps it and attaches it to the record.
 - An `endpoint` target: a route of your back-end (section 5). Its origin is listed in `externalOrigins` and the `identity.read` permission is requested. `input`: 30 parameters at most, with the field types and `file` for one document the member can read in Zenextia (a Documents file, a file attached to the conversation, an attachment of a message in their own Gmail or Outlook mailbox); `"multiple": true` for a list (not for `file`).
@@ -164,11 +164,11 @@ When the person wants to change the application by asking (“add a metal detect
     "target": { "type": "records", "entityType": "line_item", "operation": "list" } },
   { "name": "get_line_item", "description": "Read one item of the line.", "mode": "read",
     "target": { "type": "records", "entityType": "line_item", "operation": "get" } },
-  { "name": "add_line_item", "description": "Add an item to the line.", "mode": "write",
+  { "name": "add_line_item", "title": "Add an item", "description": "Add an item to the line.", "mode": "write",
     "target": { "type": "records", "entityType": "line_item", "operation": "create" } },
-  { "name": "change_line_item", "description": "Change the label, position or note of one item.", "mode": "write",
+  { "name": "change_line_item", "title": "Change an item", "description": "Change the label, position or note of one item.", "mode": "write",
     "target": { "type": "records", "entityType": "line_item", "operation": "update" } },
-  { "name": "remove_line_item", "description": "Remove one item from the line.", "mode": "write",
+  { "name": "remove_line_item", "title": "Remove an item", "description": "Remove one item from the line.", "mode": "write",
     "target": { "type": "records", "entityType": "line_item", "operation": "delete" } }
 ]
 ```

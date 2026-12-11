@@ -141,7 +141,7 @@ L’application peut publier des outils : des actions que l’assistant de Zenex
 ]
 ```
 
-- 20 outils au plus. `name` : minuscules, chiffres et tirets bas (48 au plus). `description` : ce que fait l’outil et quand l’utiliser ; l’assistant et l’administrateur la lisent.
+- 20 outils au plus. `name` : minuscules, chiffres et tirets bas (48 au plus). `title` (facultatif, 80 caractères au plus) : ce que le membre lit sur la carte de validation, dans sa langue ; donnez-en un à chaque outil d’écriture. `description` : ce que fait l’outil et quand l’utiliser ; l’assistant et l’administrateur la lisent.
 - `mode` : `read` répond tout de suite ; `write` affiche au membre une carte avec les valeurs exactes et ne s’exécute qu’après son accord.
 - Cible `records` : `list`, `get`, `create`, `replace`, `update` ou `delete` sur un type déclaré dans `entities` (section 4). Permission `data.read` (`list`, `get`) ou `data.write`, pas d’`input` : les champs du type sont les paramètres. `update` ne change que les champs donnés par l’assistant et garde les autres : utilise-le pour modifier une valeur. `replace` envoie l’enregistrement complet : réserve-le à un enregistrement réécrit en entier. `delete` supprime un enregistrement. Un champ `file` reçoit un document que le membre désigne ; Zenextia le conserve et l’attache à l’enregistrement.
 - Cible `endpoint` : une route de ton back-end (section 5). Son origine figure dans `externalOrigins` et la permission `identity.read` est demandée. `input` : 30 paramètres au plus, avec les types de champs et `file` pour un document que le membre peut lire dans Zenextia (fichier de Documents, fichier joint à la conversation, pièce jointe d’un message de sa boîte Gmail ou Outlook) ; `"multiple": true` pour une liste (sauf `file`).
@@ -164,11 +164,11 @@ Quand la personne veut modifier l’application en le demandant (« ajoute un d�
     "target": { "type": "records", "entityType": "poste", "operation": "list" } },
   { "name": "lire_poste", "description": "Lit un poste de la ligne.", "mode": "read",
     "target": { "type": "records", "entityType": "poste", "operation": "get" } },
-  { "name": "ajouter_poste", "description": "Ajoute un poste à la ligne.", "mode": "write",
+  { "name": "ajouter_poste", "title": "Ajouter un poste", "description": "Ajoute un poste à la ligne.", "mode": "write",
     "target": { "type": "records", "entityType": "poste", "operation": "create" } },
-  { "name": "modifier_poste", "description": "Modifie le libellé, la position ou la note d’un poste.", "mode": "write",
+  { "name": "modifier_poste", "title": "Modifier un poste", "description": "Modifie le libellé, la position ou la note d’un poste.", "mode": "write",
     "target": { "type": "records", "entityType": "poste", "operation": "update" } },
-  { "name": "retirer_poste", "description": "Retire un poste de la ligne.", "mode": "write",
+  { "name": "retirer_poste", "title": "Retirer un poste", "description": "Retire un poste de la ligne.", "mode": "write",
     "target": { "type": "records", "entityType": "poste", "operation": "delete" } }
 ]
 ```
