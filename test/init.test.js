@@ -78,6 +78,14 @@ for (const lang of GUIDE_LANGUAGES) {
     assert.doesNotMatch(guide, /\bADR\b|txzenextia|quarantine|Kong|BunkerWeb/i);
   });
 
+  test(`the ${lang} guide says an application with its own back-end stays out of the catalogue`, () => {
+    const guide = agentGuide({ lang });
+    const rule = lang === 'fr'
+      ? 'Une application qui déclare `externalOrigins` ne peut pas être proposée au catalogue Zenextia'
+      : 'An application that declares `externalOrigins` cannot be proposed to the Zenextia catalogue';
+    assert.ok(guide.includes(rule));
+  });
+
   test(`docs/agent-guide.${lang}.md is what init writes (run npm run docs)`, () => {
     const published = fs.readFileSync(new URL(`../docs/agent-guide.${lang}.md`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
     assert.equal(published, agentGuide({ lang }));

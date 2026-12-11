@@ -12,7 +12,7 @@ If the project does not exist yet, `npx @zenextia/cli init` creates it in an emp
 - `--method specs`: a specification in `docs/spec.md`, completed before coding and checked before sending;
 - `--name "Display name"`.
 
-The kit (shared data) holds a simple application's state: only the browser reaches it, with no server-side search, 32 KiB per record and no files. As soon as you need a real database, files or server processing, choose Supabase or your own server.
+The kit (shared data) holds a simple application's state: only the browser reaches it, with no server-side search, 32 KiB per record and no files. As soon as you need a real database, files or server processing, choose Supabase or your own server. Such an application stays in its Workspace: only applications whose data stays in Zenextia can be proposed to the catalogue.
 
 ## 1. Prerequisites
 
@@ -105,6 +105,8 @@ The application can show the member’s and Workspace’s names, and keep data s
 ## 5. Your own back-end (only when needed)
 
 Zenextia runs no server code for the application. If it needs a back-end (a secret key, a database, processing), the author hosts it (Supabase, a Node server…) and its exact origin is listed in `externalOrigins`.
+
+An application that declares `externalOrigins` cannot be proposed to the Zenextia catalogue: its code carries that back-end's address, and every Workspace that installed the copy would read and write the author's data. If the person wants to propose it to the catalogue, keep all its data in Zenextia (the kit and records); otherwise, tell them it will stay in their Workspace.
 
 - The application sends it a Zenextia identity token in the Authorization header (permission `identity.read`):
 

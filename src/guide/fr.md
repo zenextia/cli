@@ -12,7 +12,7 @@ Si le projet n'existe pas encore, `{{cli init}}` le crée dans un dossier vide :
 - `--method specs` : une spécification dans `docs/spec.md`, à compléter avant de coder et à vérifier avant d'envoyer ;
 - `--name "Nom affiché"`.
 
-Le kit (données partagées) sert à l'état d'une application simple : seul le navigateur y accède, sans recherche côté serveur, 32 Kio par enregistrement, pas de fichiers. Dès qu'il faut une vraie base, des fichiers ou un traitement serveur, choisis Supabase ou ton propre serveur.
+Le kit (données partagées) sert à l'état d'une application simple : seul le navigateur y accède, sans recherche côté serveur, 32 Kio par enregistrement, pas de fichiers. Dès qu'il faut une vraie base, des fichiers ou un traitement serveur, choisis Supabase ou ton propre serveur. Une telle application reste dans son espace : seules celles dont les données restent chez Zenextia peuvent être proposées au catalogue.
 
 ## 1. Prérequis
 
@@ -105,6 +105,8 @@ L’application peut afficher le nom du membre et de l’espace, et enregistrer 
 ## 5. Ton propre back-end (seulement si nécessaire)
 
 Zenextia n’exécute aucun code serveur de l’application. Si elle a besoin d’un back-end (clé secrète, base de données, traitements), l’auteur l’héberge (Supabase, un serveur Node…) et son origine exacte figure dans `externalOrigins`.
+
+Une application qui déclare `externalOrigins` ne peut pas être proposée au catalogue Zenextia : son code porte l’adresse de ce back-end, et chaque espace qui installerait la copie lirait et écrirait les données de l’auteur. Si la personne veut la proposer au catalogue, garde toutes ses données dans Zenextia (kit et enregistrements) ; sinon, dis-lui qu’elle restera dans son espace.
 
 - L’application lui envoie un jeton d’identité Zenextia dans l’en-tête Authorization (permission `identity.read`) :
 
