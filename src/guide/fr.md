@@ -152,7 +152,7 @@ L’application peut publier des outils : des actions que l’assistant de Zenex
 Quand la personne veut modifier l’application en le demandant (« ajoute un détecteur de métaux après le basculeur, pas de banderoleuse »), déclare des outils `records` : aucun back-end n’est nécessaire. Garde un enregistrement par chose que le membre peut demander d’ajouter ou de retirer (un enregistrement par poste, pas un gros enregistrement qui contient une liste) : « ajoute X » et « retire Y » sont alors un `create` et un `delete`, et « change Z » un `update`, au lieu de réécrire un gros enregistrement. Un exemple complet :
 
 ```json
-"permissions": ["identity.read", "data.read", "data.write"],
+"permissions": ["data.read", "data.write"],
 "entities": [
   { "entityType": "poste", "label": "Postes", "fields": [
     { "name": "libelle", "label": "Libellé", "type": "string", "required": true },

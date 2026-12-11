@@ -152,7 +152,7 @@ The application can publish tools: actions the Zenextia assistant (or a member�
 When the person wants to change the application by asking (“add a metal detector after the tipper, no wrapper”), declare `records` tools: no back-end is needed. Keep one record per thing the member may ask to add or remove (one record per line item, not one large record holding a list): “add X” and “remove Y” are then a `create` and a `delete`, and “change Z” an `update`, instead of rewriting a large record. A complete example:
 
 ```json
-"permissions": ["identity.read", "data.read", "data.write"],
+"permissions": ["data.read", "data.write"],
 "entities": [
   { "entityType": "line_item", "label": "Line items", "fields": [
     { "name": "label", "label": "Label", "type": "string", "required": true },
