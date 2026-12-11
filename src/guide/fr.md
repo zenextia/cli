@@ -141,11 +141,49 @@ L’application peut publier des outils : des actions que l’assistant de Zenex
 ]
 ```
 
-- 20 outils au plus. `name` : minuscules, chiffres et tirets bas (48 au plus). `description` : ce que fait l’outil et quand l’utiliser ; l’assistant et l’administrateur la lisent.
+- 20 outils au plus. `name` : minuscules, chiffres et tirets bas (48 au plus). `title` (facultatif, 80 caractères au plus) : ce que le membre lit sur la carte de validation, dans sa langue ; donnez-en un à chaque outil d’écriture. `description` : ce que fait l’outil et quand l’utiliser ; l’assistant et l’administrateur la lisent.
 - `mode` : `read` répond tout de suite ; `write` affiche au membre une carte avec les valeurs exactes et ne s’exécute qu’après son accord.
-- Cible `records` : `list`, `get`, `create` ou `replace` sur un type déclaré dans `entities` (section 4). Permission `data.read` ou `data.write`, pas d’`input` : les champs du type sont les paramètres. Un champ `file` reçoit un document que le membre désigne ; Zenextia le conserve et l’attache à l’enregistrement.
+- Cible `records` : `list`, `get`, `create`, `replace`, `update` ou `delete` sur un type déclaré dans `entities` (section 4). Permission `data.read` (`list`, `get`) ou `data.write`, pas d’`input` : les champs du type sont les paramètres. `update` ne change que les champs donnés par l’assistant et garde les autres : utilise-le pour modifier une valeur. `replace` envoie l’enregistrement complet : réserve-le à un enregistrement réécrit en entier. `delete` supprime un enregistrement. Un champ `file` reçoit un document que le membre désigne ; Zenextia le conserve et l’attache à l’enregistrement.
 - Cible `endpoint` : une route de ton back-end (section 5). Son origine figure dans `externalOrigins` et la permission `identity.read` est demandée. `input` : 30 paramètres au plus, avec les types de champs et `file` pour un document que le membre peut lire dans Zenextia (fichier de Documents, fichier joint à la conversation, pièce jointe d’un message de sa boîte Gmail ou Outlook) ; `"multiple": true` pour une liste (sauf `file`).
 - Un administrateur approuve chaque outil, version par version. Un outil n’est proposé qu’aux membres dont le rôle ouvre l’application avec le droit de lecture ou de modification correspondant.
+
+### Le membre parle à l’application
+
+Quand la personne veut modifier l’application en le demandant (« ajoute un détecteur de métaux après le basculeur, pas de banderoleuse »), déclare des outils `records` : aucun back-end n’est nécessaire. Garde un enregistrement par chose que le membre peut demander d’ajouter ou de retirer (un enregistrement par poste, pas un gros enregistrement qui contient une liste) : « ajoute X » et « retire Y » sont alors un `create` et un `delete`, et « change Z » un `update`, au lieu de réécrire un gros enregistrement. Un exemple complet :
+
+```json
+"permissions": ["data.read", "data.write"],
+"entities": [
+  { "entityType": "poste", "label": "Postes", "fields": [
+    { "name": "libelle", "label": "Libellé", "type": "string", "required": true },
+    { "name": "position", "label": "Position", "type": "integer" },
+    { "name": "note", "label": "Note", "type": "text" } ] }
+],
+"tools": [
+  { "name": "lister_postes", "description": "Liste les postes de la ligne, pour répondre à son sujet ou trouver celui à modifier.", "mode": "read",
+    "target": { "type": "records", "entityType": "poste", "operation": "list" } },
+  { "name": "lire_poste", "description": "Lit un poste de la ligne.", "mode": "read",
+    "target": { "type": "records", "entityType": "poste", "operation": "get" } },
+  { "name": "ajouter_poste", "title": "Ajouter un poste", "description": "Ajoute un poste à la ligne.", "mode": "write",
+    "target": { "type": "records", "entityType": "poste", "operation": "create" } },
+  { "name": "modifier_poste", "title": "Modifier un poste", "description": "Modifie le libellé, la position ou la note d’un poste.", "mode": "write",
+    "target": { "type": "records", "entityType": "poste", "operation": "update" } },
+  { "name": "retirer_poste", "title": "Retirer un poste", "description": "Retire un poste de la ligne.", "mode": "write",
+    "target": { "type": "records", "entityType": "poste", "operation": "delete" } }
+]
+```
+
+Comment le membre s’en sert : une fois les outils approuvés par un administrateur, l’assistant (Zechat) apparaît dans un panneau à côté de l’application ouverte. Le membre y parle ou y écrit ; chaque modification est présentée sur une carte et ne s’exécute qu’après sa confirmation. L’application reste à l’écran : elle doit donc relire ses enregistrements quand on le lui signale :
+
+```js
+const refresh = async () => render((await app.data.entity("poste").list({ pageSize: 100 })).items);
+app.data.onChange(refresh); // l’assistant a modifié les enregistrements ; renvoie la fonction qui arrête l’écoute
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+```
+
+`onChange` ne transmet aucune donnée et n’est pas appelé pour les écritures de l’application elle-même. Une modification approuvée depuis un autre appareil ou un agent externe n’envoie rien : d’où la seconde ligne. En développement local, `app.simulateDataChange()` sur l’application simulée appelle les écouteurs.
+
+### Un outil sur ton back-end
 
 Zenextia appelle une route `endpoint` depuis ses serveurs, pour un membre : `POST` en JSON `{"tool", "callId", "input", "files"}` (chaque fichier : `name`, `contentType`, `size`, `base64`), avec `Authorization: Bearer <jeton d’identité>` et `Idempotency-Key`. La route vérifie le jeton en nommant l’outil :
 
